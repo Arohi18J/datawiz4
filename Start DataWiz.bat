@@ -30,6 +30,21 @@ try {
   $env:Path = "$nodeD;$pgBin;$env:Path"
   Set-Location -LiteralPath $app
 
+  # A copy from GitHub comes without app\node_modules (GitHub uploads skip it): unpack it from node_modules.zip beside this file.
+  $nm = Join-Path $app 'node_modules'; $tmpNm = Join-Path $app 'nm-new'
+  if (-not (Test-Path -LiteralPath (Join-Path $nm 'pg\package.json')) -or (Test-Path -LiteralPath $tmpNm)) {
+    $nmZip = Join-Path $home_ 'node_modules.zip'
+    if (-not (Test-Path -LiteralPath $nmZip)) { Fail 'The folder app\node_modules is missing. Put node_modules.zip beside Start DataWiz.bat and start again.' }
+    Step 'Unpacking the app packages (first start only, about a minute)'
+    if (Test-Path -LiteralPath $tmpNm) { Remove-Item -LiteralPath $tmpNm -Recurse -Force }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    try { [IO.Compression.ZipFile]::ExtractToDirectory($nmZip, $tmpNm) }
+    catch { Fail "Could not unpack node_modules.zip: $($_.Exception.Message) If the path is too long, move this folder to C:\DataWiz and start again." }
+    New-Item -ItemType Directory -Force $nm | Out-Null
+    foreach ($x in Get-ChildItem -LiteralPath $tmpNm -Force) { $to = Join-Path $nm $x.Name; if (-not (Test-Path -LiteralPath $to)) { Move-Item -LiteralPath $x.FullName -Destination $to } }
+    Remove-Item -LiteralPath $tmpNm -Recurse -Force
+  }
+
   # The app's own packages are linked inside node_modules (folder links need no admin rights). Made again if the folder moved.
   foreach ($p in Get-ChildItem (Join-Path $app 'packages') -Directory) {
     $link = Join-Path $app "node_modules\@datawiz\$($p.Name)"
