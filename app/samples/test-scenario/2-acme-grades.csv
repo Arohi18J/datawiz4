@@ -1,0 +1,7 @@
+Designation Code,Designation Name,Set,Status,From,To,Notes
+G101,Associate,COMMON,Y,2020/01/01,4712/12/31,clean record
+G102,Consultant,,Y,2020/01/01,4712/12/31,set missing: the default COMMON fills it
+G103,,COMMON,Y,2020/01/01,4712/12/31,name missing: mandatory error
+G104,Manager,COMMON,N,2021/01/01,2020/12/31,end before start: date error
+G105,Senior Manager,COMMON,Maybe,2020/01/01,4712/12/31,status Maybe has no mapping: kept and reported
+G101,Associate,COMMON,Y,2020/01/01,4712/12/31,same code again: duplicate error

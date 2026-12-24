@@ -1,0 +1,4 @@
+Component,Kind (DFF or EFF),Flexfield Code,Context Code,Attribute Technical Name,User-friendly Label,Data Type,Maximum Length,Required (Y/N),Value Set,Value Set Type,Depends On
+Grade,DFF,PER_GRADES_DF,Global Data Elements,costBand,Cost Band,text,30,Y,EX_COST_BAND,independent,
+Grade,DFF,PER_GRADES_DF,Sales,commissionPlan,Commission Plan,text,30,Y,EX_COMMISSION_PLAN,dependent,costBand
+Grade,DFF,PER_GRADES_DF,Technical,certificationLevel,Certification Level,number,2,N,,,

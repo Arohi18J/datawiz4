@@ -1,0 +1,7 @@
+Lookup/ValueSet Name,Oracle Code,Oracle Name,Description,Enabled,Start Date,End Date,Parent Value
+EX_COST_BAND,LOW,Low cost,Made-up band,Y,2000-01-01,,
+EX_COST_BAND,HIGH,High cost,Made-up band,Y,2000-01-01,,
+EX_COST_BAND,OLD,Old band,Switched off,N,2000-01-01,,
+EX_COST_BAND,PAST,Past band,Ended,Y,2000-01-01,2010-12-31,
+EX_COMMISSION_PLAN,PLAN_A,Plan A,Made-up plan,Y,2000-01-01,,LOW
+EX_COMMISSION_PLAN,PLAN_B,Plan B,Made-up plan,Y,2000-01-01,,HIGH

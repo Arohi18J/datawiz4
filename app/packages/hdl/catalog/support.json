@@ -1,0 +1,43 @@
+{
+  "_about": "How far DataWiz supports each business object in the guided workflow (D-077). ready: template, mapping, validation, HDL, load and reconciliation proven end to end by packages/orchestrator/test/guided.test.js on the mock pod. preview: DataWiz has the object's metadata, mapping, validation and HDL layout, but the guided workflow has not been proven end to end for it; load it to a TEST pod first. planned: not in DataWiz's catalog yet (an Oracle-generated template added in Settings makes it loadable). update: how an existing record is found when updating (Oracle's user keys, so records created outside DataWiz can be updated too) and what an update must give. Never mark an object ready without the test.",
+  "levels": {
+    "ready": "Ready",
+    "preview": "Available, not yet proven end to end",
+    "custom": "From your Oracle template",
+    "planned": "Not yet supported"
+  },
+  "objects": {
+    "Grade": {
+      "level": "ready",
+      "tested_by": "packages/orchestrator/test/guided.test.js",
+      "oracle_kind": "grade",
+      "description": "Grades and their names, by set.",
+      "update": { "user_keys": ["Grade.SetCode", "Grade.GradeCode"], "required": ["Grade.SetCode", "Grade.GradeCode", "Grade.EffectiveStartDate"] },
+      "samples": [
+        { "Grade.GradeCode": "G01", "Grade.GradeName": "Grade 01 - Associate", "Grade.SetCode": "COMMON", "Grade.EffectiveStartDate": "2026-01-01", "Grade.ActiveStatus": "A" },
+        { "Grade.GradeCode": "G02", "Grade.GradeName": "Grade 02 - Senior Associate", "Grade.SetCode": "COMMON", "Grade.EffectiveStartDate": "2026-01-01", "Grade.ActiveStatus": "A" }
+      ]
+    },
+    "Location": {
+      "level": "preview",
+      "oracle_kind": "location",
+      "description": "Work locations and their addresses.",
+      "update": { "user_keys": ["Location.SetCode", "Location.LocationCode"], "required": ["Location.SetCode", "Location.LocationCode", "Location.EffectiveStartDate"] },
+      "samples": [
+        { "Location.LocationCode": "LOC_PUNE_01", "Location.LocationName": "Pune Office", "Location.SetCode": "COMMON", "Location.EffectiveStartDate": "2026-01-01", "Location.ActiveStatus": "A", "Location.AddressLine1": "1 Example Road", "Location.TownOrCity": "Pune", "Location.Country": "IN", "Location.PostalCode": "411001" }
+      ]
+    },
+    "Job": {
+      "level": "preview",
+      "oracle_kind": "job",
+      "description": "Jobs, their job families and valid grades.",
+      "samples": [
+        { "Job.JobCode": "JOB_ANALYST", "Job.Name": "Analyst", "Job.SetCode": "COMMON", "Job.EffectiveStartDate": "2026-01-01", "Job.ActiveStatus": "A" }
+      ]
+    },
+    "Department": { "level": "preview", "oracle_kind": "department", "description": "Departments (organizations classified as departments)." },
+    "Position": { "level": "preview", "description": "Positions and their headcounts." },
+    "Worker": { "level": "preview", "description": "People, their work relationships and assignments." },
+    "BusinessUnit": { "level": "planned", "label": "Business Unit", "description": "Not in DataWiz's catalog yet. To load it, add the template your Oracle instance generates for it (Settings, Oracle business objects)." }
+  }
+}

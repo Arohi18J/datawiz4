@@ -1,0 +1,8 @@
+Source,Email Key,Worker Key,From,Email,Email Type,Primary
+TESTHR,T1001_EMAIL,T1001,2026/01/05,asha@example.test,W1,Y
+TESTHR,T1002_EMAIL,T1002,2026/01/05,ben@example.test,W1,Y
+TESTHR,T1003_EMAIL,T1003,2026/01/12,chen@example.test,W1,Y
+TESTHR,T1004_EMAIL,T1004,2026/02/02,dina@example.test,W1,Y
+TESTHR,T1005_EMAIL,T1005,2026/02/02,eli@example.test,W1,Y
+TESTHR,T1006_EMAIL,T1006,2026/02/16,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@example.test,W1,Y
+TESTHR,T9999_EMAIL,T9999,2026/01/05,nobody@example.test,W1,Y

@@ -1,0 +1,7 @@
+Field Name,Fixed Value / User Input,Default Value,Required (Y/N),Column Name in Template,Description,Length,Data Type,Date Format,Key,Oracle Lookup,Xlookup
+GradeCode,User Input,,Y,Grade Code,Unique grade code,30,Text,,Y,,
+GradeName,User Input,,Y,Grade Name,Grade name,240,Text,,N,,
+SetCode,User Input,COMMON,Y,Set Code,Reference data set,30,Text,,N,,
+EffectiveStartDate,User Input,,Y,Start Date,From date,,Date,YYYY/MM/DD,N,,
+EffectiveEndDate,User Input,4712/12/31,N,End Date,To date,,Date,YYYY/MM/DD,N,,
+ActiveStatus,User Input,,Y,Status,A = active / I = inactive,1,Text,,N,,Status

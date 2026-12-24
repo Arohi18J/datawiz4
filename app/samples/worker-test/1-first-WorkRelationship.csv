@@ -1,0 +1,7 @@
+Source,WR Key,Worker Key,Legal Employer,Start,Worker Type,Primary,Action
+TESTHR,T1001_WR,T1001,Example Legal Employer,2026/01/05,E,Y,HIRE
+TESTHR,T1002_WR,T1002,Example Legal Employer,2026/01/05,E,Y,HIRE
+TESTHR,T1003_WR,T1003,Example Legal Employer,2026/01/12,E,Y,HIRE
+TESTHR,T1004_WR,T1004,Example Legal Employer,2026/02/02,E,Y,HIRE
+TESTHR,T1005_WR,T1005,Example Legal Employer,2026/02/02,E,Y,HIRE
+TESTHR,T1006_WR,T1006,Example Legal Employer,2026/02/16,E,Y,HIRE

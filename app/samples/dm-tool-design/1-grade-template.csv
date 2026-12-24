@@ -1,0 +1,7 @@
+Field Name,Fixed Value / User Input,Required,Column Name in Template,Description,Length,Data Type,Date Format,Key,Oracle Lookup,Xlookup
+GradeCode,User Input,Y,Grade Code,Unique code of the grade,30,Text,,Y,,
+GradeName,User Input,Y,Grade Name,Name of the grade,240,Text,,N,,
+SetCode,User Input,Y,Set Code,Set the grade belongs to,30,Text,,N,,SetCode
+EffectiveStartDate,1951/01/01,Y,,Start of the record,,Date,YYYY/MM/DD,Y,,
+EffectiveEndDate,4712/12/31,Y,,End of time in Oracle,,Date,YYYY/MM/DD,N,,
+ActiveStatus,User Input,Y,Status,Is the grade in use,30,Text,,N,ACTIVE_INACTIVE,Status

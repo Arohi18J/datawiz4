@@ -1,0 +1,84 @@
+{
+ "Worker": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Worker Key",
+  "PersonNumber": "Employee No",
+  "StartDate": "Hire Date",
+  "EffectiveStartDate": "Effective From",
+  "ActionCode": "Action",
+  "DateOfBirth": "DOB"
+ },
+ "PersonName": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Name Key",
+  "PersonId(SourceSystemId)": "Worker Key",
+  "EffectiveStartDate": "Effective From",
+  "LegislationCode": "Country",
+  "NameType": "Name Type",
+  "FirstName": "First Name",
+  "LastName": "Last Name"
+ },
+ "PersonLegislativeData": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Leg Key",
+  "PersonId(SourceSystemId)": "Worker Key",
+  "EffectiveStartDate": "Effective From",
+  "LegislationCode": "Country",
+  "MaritalStatus": "Marital",
+  "Sex": "Gender"
+ },
+ "PersonEmail": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Email Key",
+  "PersonId(SourceSystemId)": "Worker Key",
+  "DateFrom": "From",
+  "EmailAddress": "Email",
+  "EmailType": "Email Type",
+  "PrimaryFlag": "Primary"
+ },
+ "WorkRelationship": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "WR Key",
+  "PersonId(SourceSystemId)": "Worker Key",
+  "LegalEmployerName": "Legal Employer",
+  "DateStart": "Start",
+  "WorkerType": "Worker Type",
+  "PrimaryFlag": "Primary",
+  "ActionCode": "Action"
+ },
+ "WorkTerms": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Terms Key",
+  "PeriodOfServiceId(SourceSystemId)": "WR Key",
+  "LegalEmployerName": "Legal Employer",
+  "BusinessUnitShortCode": "Business Unit",
+  "WorkerType": "Worker Type",
+  "DateStart": "Start",
+  "EffectiveStartDate": "Effective From",
+  "EffectiveSequence": "Seq",
+  "EffectiveLatestChange": "Latest",
+  "ActionCode": "Action",
+  "AssignmentNumber": "Terms No",
+  "AssignmentStatusTypeCode": "Status",
+  "AssignmentType": "Type",
+  "PrimaryWorkTermsFlag": "Primary"
+ },
+ "Assignment": {
+  "SourceSystemOwner": "Source",
+  "SourceSystemId": "Asg Key",
+  "WorkTermsAssignmentId(SourceSystemId)": "Terms Key",
+  "AssignmentNumber": "Assignment No",
+  "LegalEmployerName": "Legal Employer",
+  "BusinessUnitShortCode": "Business Unit",
+  "WorkerType": "Worker Type",
+  "DateStart": "Start",
+  "EffectiveStartDate": "Effective From",
+  "EffectiveSequence": "Seq",
+  "EffectiveLatestChange": "Latest",
+  "ActionCode": "Action",
+  "AssignmentStatusTypeCode": "Status",
+  "AssignmentType": "Type",
+  "PrimaryAssignmentFlag": "Primary",
+  "JobCode": "Job"
+ }
+}

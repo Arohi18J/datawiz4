@@ -1,0 +1,54 @@
+DataWiz - portable for Windows
+==============================
+
+Nothing to install or download. Node.js, the app and the database
+(PostgreSQL 16 with pgvector) are all inside this folder.
+
+1. Unzip the whole zip to a simple place, for example C:\DataWiz
+   (not inside OneDrive, and with no unusual letters in the path).
+2. Double-click "Start DataWiz.bat".
+   The first time it:
+     - makes new private keys for this computer,
+     - creates the database inside the "data" folder,
+     - asks for your organisation name, your name and your email.
+   Your browser then opens DataWiz and signs you in.
+3. Keep the black window open while you work. Closing it stops DataWiz.
+   To stop the database too, double-click "Stop DataWiz.bat".
+
+From VS Code
+- File > Open Folder > choose this DataWiz folder (the one holding Start DataWiz.bat).
+- Then either press Ctrl+Shift+B (runs the Start DataWiz task),
+  or open Terminal > New Terminal and type:   .\"Start DataWiz.bat"
+- No token is needed: on this computer DataWiz signs you in with one click
+  (the button "Sign in as ..." on the first page).
+
+In DataWiz, open Settings to connect your Oracle instance
+(integration user and password) and add your colleagues.
+
+Approving when you work alone
+- A new DataWiz has two-person approval on: whoever saves a column matching or
+  a rule cannot approve it. Best: add a second approver in Settings > People.
+- Working alone on a TEST Oracle, you can switch it off. With DataWiz running,
+  open PowerShell in the "app" folder and run these two lines:
+    $t = (Select-String .env.local -Pattern '^DATAWIZ_LOCAL_SIGNIN=([0-9a-f-]{36})').Matches.Groups[1].Value
+    ..\runtime\node\node.exe packages\orchestrator\src\cli.js four-eyes $t off
+  Use "on" in place of "off" to switch it back on before production loads.
+
+What is not in this version
+- No AI: no Agent mode, no AI assistant, no AI key to enter. Nothing is sent to
+  any AI service. The Copilot button is DataWiz's own offline help.
+- It starts empty: no migrations, templates, code lists or Oracle passwords from
+  another computer. Add templates in Set up > Templates.
+
+Your data
+- Everything you upload and every migration is stored in the "data" folder,
+  and the keys that protect it are in app\.env.local.
+  Back up the whole folder together. Never send app\.env.local to anyone.
+- To move DataWiz to another place on this computer, stop it, move the
+  whole folder, and start it again.
+
+If something goes wrong, the window says STOPPED and why, and the details
+are in datawiz-start.log in this folder.
+
+Windows may ask once whether to allow "postgres" or "node" on the network:
+choose Cancel/Deny is fine; DataWiz only uses this computer's own address.

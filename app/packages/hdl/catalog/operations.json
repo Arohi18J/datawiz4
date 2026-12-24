@@ -1,0 +1,24 @@
+{
+  "_about": "Which HDL operations a component supports, as Oracle's public loader guide states it (D-114). yes / no / unknown; unknown = the guide does not say, so a person confirms it in the instance (My Client Groups > Data Exchange > View Business Objects > Supported Actions). MERGE both creates and updates. Never add a yes or no without its page.",
+  "sources": {
+    "positions": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/guidelines-for-loading-positions.html",
+    "grades": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/guidelines-for-loading-grades.html",
+    "rates": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/guidelines-for-loading-grade-rates.html",
+    "jobs": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/guidelines-for-loading-jobs.html",
+    "locations": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/guidelines-for-loading-locations.html",
+    "hierarchy": "https://docs.oracle.com/en/cloud/saas/human-resources/fahbo/examples-of-loading-hcm-position-hierarchies.html",
+    "dates": "https://docs.oracle.com/en/cloud/saas/tutorial-hdl-date-effective-updates/"
+  },
+  "components": {
+    "Grade": { "create": "yes", "update": "yes", "delete": "yes", "source": "grades", "restrictions": ["Can be deleted only when nothing refers to the grade; its steps are deleted with it.", "The first start date can only be moved earlier."] },
+    "GradeStep": { "create": "yes", "update": "yes", "delete": "unknown", "source": "grades", "restrictions": ["Deleted together with its grade."] },
+    "GradeRate": { "create": "yes", "update": "yes", "delete": "yes", "source": "rates", "restrictions": ["Can be deleted only when nothing refers to the grade rate."] },
+    "Job": { "create": "yes", "update": "yes", "delete": "no", "source": "jobs", "restrictions": ["A job cannot be deleted with HCM Data Loader. Make it inactive instead (ActiveStatus = I).", "The end date of a job cannot be changed."] },
+    "Location": { "create": "yes", "update": "yes", "delete": "no", "source": "locations", "restrictions": ["A location cannot be deleted with HCM Data Loader. Make it inactive instead (ActiveStatus = I).", "The first start date and the last end date cannot be changed."] },
+    "Position": { "create": "yes", "update": "yes", "delete": "yes", "source": "positions", "restrictions": ["Can be deleted only when the position never had an incumbent; its child records are deleted with it.", "Job and department are required.", "A position and its child records have the same effective start date."] },
+    "PositionGrade": { "create": "yes", "update": "yes", "delete": "unknown", "source": "positions", "restrictions": ["Deleted together with its position.", "Has the same effective start date as its position."] },
+    "PositionHierarchy": { "create": "yes", "update": "unknown", "delete": "unknown", "source": "hierarchy", "restrictions": ["The positions must already exist in Oracle: load Position first, then this file."] },
+    "WorkTerms": { "create": "yes", "update": "yes", "delete": "unknown", "source": "dates", "restrictions": ["Needs the same dated changes as its assignment."] },
+    "Assignment": { "create": "yes", "update": "yes", "delete": "unknown", "source": "dates", "restrictions": ["Every dated change is needed on the work terms too.", "Changes of one day are numbered 1, 2, 3; only the last has EffectiveLatestChange = Y."] }
+  }
+}

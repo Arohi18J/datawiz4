@@ -1,0 +1,10 @@
+<html><head><meta charset="utf-8"><title>Lookups</title></head><body><table border="1">
+<tr><th>Lookup/ValueSet Name</th><th>Oracle Code</th><th>Oracle Name</th><th>Country</th></tr>
+<tr><td>Legal Entity</td><td>ABCD Pvt. Ltd</td><td>ABCD Pvt. Ltd</td><td>IN</td></tr>
+<tr><td>Business Unit</td><td>ABCD BU</td><td>ABCD BU</td><td>All</td></tr>
+<tr><td>DFF Grade</td><td>Band 1</td><td>Band 1</td><td>User Input DFF</td></tr>
+<tr><td>Gender</td><td>M</td><td>Male</td><td>All</td></tr>
+<tr><td>Gender</td><td>F</td><td>Female</td><td>All</td></tr>
+<tr><td>ACTIVE_INACTIVE</td><td>A</td><td>Active</td><td>All</td></tr>
+<tr><td>ACTIVE_INACTIVE</td><td>I</td><td>Inactive</td><td>All</td></tr>
+</table></body></html>

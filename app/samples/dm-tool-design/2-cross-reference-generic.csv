@@ -1,0 +1,8 @@
+Xlookup Name,Oracle Code,Oracle Name,Legacy Code,Legacy Name,Country Tag
+Gender,M,Male,Male,Male,N
+Gender,F,Female,Female,Female,N
+Gender,U,Unknown,NA,NA,US
+PhoneType,W1,Work Phone,Mobile,Work Mobile,N
+Status,A,Active,Y,Yes,NA
+Status,I,InActive,N,No,NA
+SetCode,COMMON,Common,(blank),(blank),NA

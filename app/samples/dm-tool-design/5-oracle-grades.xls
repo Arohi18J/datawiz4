@@ -1,0 +1,8 @@
+<html><head><meta charset="utf-8"><title>Grades in Oracle</title></head><body><table border="1">
+<tr><th>GRADE_CODE</th><th>GRADE_NAME</th><th>SET_CODE</th><th>EFFECTIVE_START_DATE</th><th>ACTIVE_STATUS</th></tr>
+<tr><td>101</td><td>Associate</td><td>COMMON</td><td>1951-01-01</td><td>A</td></tr>
+<tr><td>102</td><td>102</td><td>COMMON</td><td>1951-01-01</td><td>A</td></tr>
+<tr><td>103</td><td>MANAGER</td><td>COMMON</td><td>1951-01-01</td><td>A</td></tr>
+<tr><td>105</td><td>Partner</td><td>COMMON</td><td>1951-01-01</td><td>A</td></tr>
+<tr><td>900</td><td>Old Grade</td><td>COMMON</td><td>1951-01-01</td><td>I</td></tr>
+</table></body></html>

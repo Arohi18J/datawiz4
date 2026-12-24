@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Start DataWiz", "type": "shell", "command": "& '.\\Start DataWiz.bat'", "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } }, "problemMatcher": [], "group": { "kind": "build", "isDefault": true } },
+    { "label": "Stop DataWiz database", "type": "shell", "command": "& '.\\Stop DataWiz.bat'", "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } }, "problemMatcher": [] }
+  ]
+}

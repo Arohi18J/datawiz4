@@ -1,0 +1,30 @@
+METADATA|Worker|SourceSystemOwner|SourceSystemId|PersonNumber|StartDate|EffectiveStartDate|ActionCode|DateOfBirth|CountryOfBirth
+MERGE|Worker|HRC_SQLLOADER|T2001|T2001|2026/01/05|2026/01/05|HIRE|1990/05/14|
+MERGE|Worker|HRC_SQLLOADER|T2002|T2002|2026/01/12|2026/01/12|HIRE|1990/05/14|
+MERGE|Worker|HRC_SQLLOADER|T2003|T2003|2026/02/02|2026/02/02|HIRE|1990/05/14|
+METADATA|PersonName|SourceSystemOwner|SourceSystemId|EffectiveStartDate|LegislationCode|LastName|NameType|FirstName|PersonId(SourceSystemId)|Title|MiddleNames|KnownAs
+MERGE|PersonName|HRC_SQLLOADER|T2001_NAME|2026/01/05|US|Testperson|GLOBAL|Asha|T2001|||
+MERGE|PersonName|HRC_SQLLOADER|T2002_NAME|2026/01/12|US|Sampleton|GLOBAL|Ben|T2002|||
+MERGE|PersonName|HRC_SQLLOADER|T2003_NAME|2026/02/02|US|Mockley|GLOBAL|Chen|T2003|||
+METADATA|PersonLegislativeData|SourceSystemOwner|SourceSystemId|EffectiveStartDate|LegislationCode|MaritalStatus|Sex|PersonId(SourceSystemId)|HighestEducationLevel
+MERGE|PersonLegislativeData|HRC_SQLLOADER|T2001_LEG|2026/01/05|US|S|F|T2001|
+MERGE|PersonLegislativeData|HRC_SQLLOADER|T2002_LEG|2026/01/12|US|S|M|T2002|
+MERGE|PersonLegislativeData|HRC_SQLLOADER|T2003_LEG|2026/02/02|US|S|F|T2003|
+METADATA|PersonEmail|SourceSystemOwner|SourceSystemId|DateFrom|EmailAddress|DateTo|PersonId(SourceSystemId)|EmailType|PrimaryFlag
+MERGE|PersonEmail|HRC_SQLLOADER|T2001_EMAIL_W1|2026/01/05|t2001@example.test||T2001|W1|Y
+MERGE|PersonEmail|HRC_SQLLOADER|T2002_EMAIL_W1|2026/01/12|t2002@example.test||T2002|W1|Y
+MERGE|PersonEmail|HRC_SQLLOADER|T2003_EMAIL_W1|2026/02/02|t2003@example.test||T2003|W1|Y
+METADATA|WorkRelationship|SourceSystemOwner|SourceSystemId|LegalEmployerName|DateStart|WorkerType|PersonId(SourceSystemId)|PrimaryFlag|ActionCode|ActualTerminationDate|LegalEmployerSeniorityDate|EnterpriseSeniorityDate|TerminateWorkRelationshipFlag
+MERGE|WorkRelationship|HRC_SQLLOADER|T2001_WR|Example Legal Employer|2026/01/05|E|T2001|Y|||||
+MERGE|WorkRelationship|HRC_SQLLOADER|T2002_WR|Example Legal Employer|2026/01/12|E|T2002|Y|||||
+MERGE|WorkRelationship|HRC_SQLLOADER|T2003_WR|Example Legal Employer|2026/02/02|E|T2003|Y|||||
+METADATA|WorkTerms|SourceSystemOwner|SourceSystemId|LegalEmployerName|BusinessUnitShortCode|WorkerType|DateStart|EffectiveStartDate|EffectiveSequence|EffectiveLatestChange|ActionCode|EffectiveEndDate|AssignmentNumber|AssignmentStatusTypeCode|AssignmentType|PeriodOfServiceId(SourceSystemId)|PrimaryWorkTermsFlag
+MERGE|WorkTerms|HRC_SQLLOADER|ET2001_TERMS|Example Legal Employer|EXAMPLE_BU|E|2026/01/05|2026/01/05|1|Y|HIRE||ET-ET2001|ACTIVE_PROCESS|ET|T2001_WR|Y
+MERGE|WorkTerms|HRC_SQLLOADER|ET2001-2_TERMS|Example Legal Employer|EXAMPLE_BU|E|2026/01/05|2026/01/05|1|Y|ADD_ASSIGN||ET-ET2001-2|ACTIVE_PROCESS|ET|T2001_WR|N
+MERGE|WorkTerms|HRC_SQLLOADER|ET2002_TERMS|Example Legal Employer|EXAMPLE_BU|E|2026/01/12|2026/01/12|1|Y|HIRE||ET-ET2002|ACTIVE_PROCESS|ET|T2002_WR|Y
+MERGE|WorkTerms|HRC_SQLLOADER|ET2003_TERMS|Example Legal Employer|EXAMPLE_BU|E|2026/02/02|2026/02/02|1|Y|HIRE||ET-ET2003|ACTIVE_PROCESS|ET|T2003_WR|Y
+METADATA|Assignment|SourceSystemOwner|SourceSystemId|AssignmentNumber|BusinessUnitShortCode|LegalEmployerName|WorkerType|DateStart|EffectiveStartDate|EffectiveEndDate|EffectiveSequence|EffectiveLatestChange|ActionCode|AssignmentStatusTypeCode|AssignmentType|WorkTermsAssignmentId(SourceSystemId)|PrimaryAssignmentFlag|ReasonCode|PersonTypeCode|NormalHours|Frequency|JobCode|ManagerFlag|DepartmentName|PrimaryFlag|LocationCode|AssignmentCategory|HourlySalariedCode|PositionCode|GradeCode|NoticePeriod|WorkAtHomeFlag|ProbationPeriod|ProbationUnit|DateProbationEnd|NoticePeriodUOM|FullPartTime|PermanentTemporary
+MERGE|Assignment|HRC_SQLLOADER|ET2001_ASG|ET2001|EXAMPLE_BU|Example Legal Employer|E|2026/01/05|2026/01/05||1|Y|HIRE|ACTIVE_PROCESS|E|ET2001_TERMS|Y||Employee|||EXJOB1||Example Department|Y|EXLOC1||||||||||||
+MERGE|Assignment|HRC_SQLLOADER|ET2001-2_ASG|ET2001-2|EXAMPLE_BU|Example Legal Employer|E|2026/01/05|2026/01/05||1|Y|ADD_ASSIGN|ACTIVE_PROCESS|E|ET2001-2_TERMS|N||Employee|||EXJOB2||Example Department|N|EXLOC1||||||||||||
+MERGE|Assignment|HRC_SQLLOADER|ET2002_ASG|ET2002|EXAMPLE_BU|Example Legal Employer|E|2026/01/12|2026/01/12||1|Y|HIRE|ACTIVE_PROCESS|E|ET2002_TERMS|Y||Employee|||EXJOB1||Example Department|Y|EXLOC1||||||||||||
+MERGE|Assignment|HRC_SQLLOADER|ET2003_ASG|ET2003|EXAMPLE_BU|Example Legal Employer|E|2026/02/02|2026/02/02||1|Y|HIRE|ACTIVE_PROCESS|E|ET2003_TERMS|Y||Employee|||EXJOB1||Example Department|Y|EXLOC1||||||||||||

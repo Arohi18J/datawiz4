@@ -1,0 +1,28 @@
+{
+  "_about": "Where a loaded HDL object lives in Oracle's tables, for the BIP reconciliation query DataWiz writes (D-080). Every table and column here is checked against the pod's data dictionary (ALL_TAB_COLUMNS) before the query runs; an object is added only when its mapping has been checked on a pod.",
+  "objects": {
+    "Grade": {
+      "key_map_object": "Grade",
+      "base": "PER_GRADES_F g",
+      "id": "g.GRADE_ID",
+      "joins": [
+        "JOIN PER_GRADES_F_TL t ON t.GRADE_ID = g.GRADE_ID AND t.LANGUAGE = USERENV('LANG') AND t.EFFECTIVE_START_DATE = g.EFFECTIVE_START_DATE AND t.EFFECTIVE_END_DATE = g.EFFECTIVE_END_DATE",
+        "JOIN FND_SETID_SETS_VL s ON s.SET_ID = g.SET_ID"
+      ],
+      "columns": {
+        "GradeCode": { "sql": "g.GRADE_CODE", "alias": "GRADE_CODE", "label": "Grade" },
+        "SetCode": { "sql": "s.SET_CODE", "alias": "SET_CODE", "label": "Reference data set" },
+        "GradeName": { "sql": "t.NAME", "alias": "GRADE_NAME", "label": "Grade name" },
+        "EffectiveStartDate": { "sql": "TO_CHAR(g.EFFECTIVE_START_DATE, 'YYYY/MM/DD')", "alias": "START_DATE", "label": "Start date" },
+        "ActiveStatus": { "sql": "g.ACTIVE_STATUS", "alias": "ACTIVE_STATUS", "label": "Active status" }
+      },
+      "user_keys": ["SetCode", "GradeCode"],
+      "tables": {
+        "PER_GRADES_F": ["GRADE_ID", "GRADE_CODE", "SET_ID", "EFFECTIVE_START_DATE", "EFFECTIVE_END_DATE", "ACTIVE_STATUS"],
+        "PER_GRADES_F_TL": ["GRADE_ID", "NAME", "LANGUAGE", "EFFECTIVE_START_DATE", "EFFECTIVE_END_DATE"],
+        "FND_SETID_SETS_VL": ["SET_ID", "SET_CODE"]
+      }
+    }
+  },
+  "key_map": { "table": "HRC_INTEGRATION_KEY_MAP", "columns": ["SOURCE_SYSTEM_OWNER", "SOURCE_SYSTEM_ID", "SURROGATE_ID", "OBJECT_NAME"] }
+}

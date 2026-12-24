@@ -1,0 +1,8 @@
+Designation Code,Designation Name,Group,Status
+00101,Associate,COMMON,Y
+00102,,COMMON,Y
+00103,Manager,,Y
+00104,Director,COMMON,Maybe
+00105,Partner,COMMON,N
+00105,Partner,COMMON,N
+123,Test1,,Y

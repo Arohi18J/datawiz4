@@ -1,0 +1,3 @@
+Xlookup Name,Oracle Action Code,Legacy Action Code,Oracle Reason Code,Legacy Reason Code
+ActionReason,HIRE,New Joiner,NEW_HIRE,New
+ActionReason,ASG_CHANGE,Assignment Changes,JOB_CHANGE,Job

@@ -1,0 +1,5 @@
+METADATA|Grade|SourceSystemOwner|SourceSystemId|GradeCode|EffectiveStartDate|SetCode|GradeName|ActiveStatus|FLEX:PER_GRADES_DF|costBand(PER_GRADES_DF=Global Data Elements)|commissionPlan(PER_GRADES_DF=Sales)|certificationLevel(PER_GRADES_DF=Technical)
+MERGE|Grade|HRC_SQLLOADER|EXG1|EXG1|2026/01/01|COMMON|Example Grade 1|A||LOW||
+MERGE|Grade|HRC_SQLLOADER|EXG2|EXG2|2026/01/01|COMMON|Example Grade 2|A|Sales|HIGH|PLAN_B|
+MERGE|Grade|HRC_SQLLOADER|EXG3|EXG3|2026/01/01|COMMON|Example Grade 3|A|Technical|LOW||3
+MERGE|Grade|HRC_SQLLOADER|EXG4|EXG4|2026/01/01|COMMON|Example Grade 4|A|Sales|HIGH|PLAN_B|

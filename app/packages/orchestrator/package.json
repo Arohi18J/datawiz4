@@ -1,0 +1,14 @@
+{
+  "name": "@datawiz/orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "dependencies": {
+    "@datawiz/core": "*",
+    "@datawiz/files-mcp": "*",
+    "@datawiz/hdl": "*",
+    "@datawiz/oracle-hcm-mcp": "*",
+    "@datawiz/store-mcp": "*"
+  }
+}
